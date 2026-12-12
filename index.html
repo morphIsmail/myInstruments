@@ -1,176 +1,313 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-theme="dark">
 <head>
-	<meta charset="UTF-8">
-	<title>CSS Generators</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пять интерактивных генераторов CSS с предпросмотром.">
+  <title>CSS Generators</title>
+  <script>
+    try {
+      if (localStorage.getItem('css-generators-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-	<div class="container">
-		<!-- Title -->
-		<div class="main-title">
-			<h1>CSS Generators</h1>
-		</div>
-		<hr>
-		<!-- Border-radius -->
-		<div class="border-radius-generator">
-			<h2>border-radius generator</h2>
-			<table>
-				<tr>
-					<td>
-						<label for="top_left">top-left</label>
-						<input id="top_left" type="range" min="0" max="75" step="1" value="75">
-					</td>
-					<td></td>
-					<td>
-						<label for="top_right">top-right</label>
-						<input id="top_right" type="range" min="0" max="75" step="1" value="75">
-					</td>
-				</tr>
-				<tr>
-					<td></td>
-					<td>
-						<div class="result_box"></div>
-					</td>
-					<td></td>
-				</tr>
-				<tr>
-					<td>
-						<label for="bottom_left">bottom-left</label>
-						<input id="bottom_left" type="range" min="0" max="75" step="1" value="0">
-					</td>
-					<td></td>
-					<td>
-						<label for="bottom_right">bottom-right</label>
-						<input id="bottom_right" type="range" min="0" max="75" step="1" value="75">
-					</td>
-				</tr>
-			</table>
-			<label for="result_border_css">Результат</label>
-			<textarea id="result_border_css" readonly></textarea>
-		</div>
-		<hr>
-		<!-- Text shadow -->
-		<div class="text-shadow-generator">
-			<h2>text-shadow generator</h2>
-			<div class="example">Test Text</div>
-			<label for="offset_x">Смещение по оси x</label>
-			<input id="offset_x" type="range" min="-15" max="15" step="1" value="4">
-			<label for="offset_y">Смещение по оси y</label>
-			<input id="offset_y" type="range" min="-15" max="15" step="1" value="-1">
-			<label for="blur">Размытие</label>
-			<input id="blur" type="range" min="0" max="15" step="1" value="0">
-			<label for="color">Цвет</label>
-			<input type="color" value="#ff0000">
-			<label for="opacity">Прозрачность</label>
-			<input id="opacity" type="range" min="0" max="1" step="0.01" value="1">
-			<label for="result_text_shadow">Результат</label>
-			<textarea id="result_text_shadow" readonly></textarea>
-		</div>
-		<hr>
-		<!-- Box shadow -->
-		<div class="box-shadow-generator">
-			<h2>box-shadow generator</h2>
-			<div class="result_box"></div>
-			<label for="inset">Тень внутри элемента?</label>
-			<input type="checkbox" id="inset">
-			<label for="offset_x">Смещение по оси x</label>
-			<input id="offset_x" type="range" min="-25" max="25" step="1" value="0">
-			<label for="offset_y">Смещение по оси y</label>
-			<input id="offset_y" type="range" min="-25" max="25" step="1" value="0">
-			<label for="blur">Размытие</label>
-			<input id="blur" type="range" min="0" max="25" step="1" value="8">
-			<label for="size">Растяжение</label>
-			<input id="size" type="range" min="-20" max="20" step="1" value="6">
-			<label for="color">Цвет</label>
-			<input type="color" value="#000000">
-			<label for="opacity">Прозрачность</label>
-			<input id="opacity" type="range" min="0" max="1" step="0.01" value="0.5">
-			<label for="resultRgba">Результат</label>
-			<textarea id="resultRgba" readonly></textarea>
-		</div>
-		<hr>
-		<!-- Triangle generator -->
-		<div class="triangle-generator">
-			<h2>triangle generator</h2>
-			<label for="width">Размер</label>
-			<input id="width" type="range" min="0" max="60" step="1" value="50">
-			<label for="color">Цвет</label>
-			<input type="color" value="#ff7700">
-			<table>
-				<tr>
-					<td>
-						<label for="top_left">top-left</label>
-						<input id="top_left" type="radio" name="triangle" value="top_left" checked>
-					</td>
-					<td>
-						<label for="top">top</label>
-						<input id="top" type="radio" name="triangle" value="top">
-					</td>
-					<td>
-						<label for="top_right">top-right</label>
-						<input id="top_right" type="radio" name="triangle" value="top_right">
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<label for="left">left</label>
-						<input id="left" type="radio" name="triangle" value="left">
-					</td>
-					<td>
-						<div class="triangle"></div>
-					</td>
-					<td>
-						<label for="right">right</label>
-						<input id="right" type="radio" name="triangle" value="right">
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<label for="bottom_left">bottom-left</label>
-						<input id="bottom_left" type="radio" name="triangle" value="bottom_left">
-					</td>
-					<td>
-						<label for="bottom">bottom</label>
-						<input id="bottom" type="radio" name="triangle" value="bottom">
-					</td>
-					<td>
-						<label for="bottom_right">bottom-right</label>
-						<input id="bottom_right" type="radio" name="triangle" value="bottom_right">
-					</td>
-				</tr>
-			</table>
-			<label for="result_triangle">Результат</label>
-			<textarea id="result_triangle" readonly></textarea>
-		</div>
-		<hr>
-		<!-- Gradient Generator -->
-		<div class="gradient-generator">
-			<h2>gradient generator</h2>
-			<div class="flex">
-				<div class="color_1">
-					<label for="color_1">Цвет 1</label>
-					<input id="color_1" type="color" value="#000000">
-				</div>
-				<div class="color_2">
-					<label for="color_2">Цвет 2</label>
-					<input id="color_2" type="color" value="#ff7700">
-				</div>
-			</div>
-			<label for="offset_color_1">Смещение 1-го цвета</label>
-			<input id="offset_color_1" type="range" min="0" max="100" step="1" value="25">
-			<label for="offset_color_2">Смещение 2-го цвета</label>
-			<input id="offset_color_2" type="range" min="0" max="100" step="1" value="75">
-			<label for="direction">Направление</label>
-			<input id="direction" type="range" min="0" max="360" step="1" value="90">
-			<div class="example_gradient"></div>
-			<label for="result_gradient">Результат</label>
-			<textarea id="result_gradient" readonly></textarea>
-		</div>
-		<hr>
-	</div>
-	<script src="js/main.js"></script>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">{ }</span> CSS Generators</a>
+      <button type="button" class="theme-button">
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая тема</span>
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Генераторы <span>CSS</span></h1>
+        <p>Настройте эффект, оцените его в&nbsp;предпросмотре и&nbsp;скопируйте готовый CSS.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-outline"></div>
+        <div class="hero-shape"></div>
+        <div class="hero-chip"><span></span> border-radius: 48px 24px;</div>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <section class="tool" data-generator="radius" aria-labelledby="radius-title">
+        <div class="tool-heading">
+          <div class="tool-icon" aria-hidden="true"><span class="radius-icon"></span></div>
+          <div>
+            <h2 id="radius-title"><code>border-radius</code></h2>
+            <p>Скругление углов</p>
+          </div>
+        </div>
+        <div class="preview radius-preview" role="img" aria-label="Предпросмотр: скругление углов">
+          <span class="preview-label" aria-hidden="true">Предпросмотр</span>
+          <div class="sample radius-sample"></div>
+        </div>
+        <div class="controls">
+              <div class="field">
+                <label for="radius-top-left">Верхний левый</label>
+                <output for="radius-top-left">64px</output>
+                <input id="radius-top-left" name="top-left" type="range" min="0" max="75" step="1" value="64" data-unit="px">
+              </div>
+<div class="field">
+                <label for="radius-top-right">Верхний правый</label>
+                <output for="radius-top-right">24px</output>
+                <input id="radius-top-right" name="top-right" type="range" min="0" max="75" step="1" value="24" data-unit="px">
+              </div>
+<div class="field">
+                <label for="radius-bottom-left">Нижний левый</label>
+                <output for="radius-bottom-left">20px</output>
+                <input id="radius-bottom-left" name="bottom-left" type="range" min="0" max="75" step="1" value="20" data-unit="px">
+              </div>
+<div class="field">
+                <label for="radius-bottom-right">Нижний правый</label>
+                <output for="radius-bottom-right">64px</output>
+                <input id="radius-bottom-right" name="bottom-right" type="range" min="0" max="75" step="1" value="64" data-unit="px">
+              </div>
+        </div>
+        <div class="result">
+          <div class="result-heading">
+            <label for="radius-css">CSS</label>
+            <button type="button" class="copy-button" aria-label="Копировать CSS: скругление углов">
+              <span aria-hidden="true" class="copy-icon"></span><span class="copy-label">Копировать</span>
+            </button>
+          </div>
+          <textarea id="radius-css" rows="2" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+      <section class="tool" data-generator="text" aria-labelledby="text-title">
+        <div class="tool-heading">
+          <div class="tool-icon" aria-hidden="true">Aa</div>
+          <div>
+            <h2 id="text-title"><code>text-shadow</code></h2>
+            <p>Тень текста</p>
+          </div>
+        </div>
+        <div class="preview text-preview" role="img" aria-label="Предпросмотр: тень текста">
+          <span class="preview-label" aria-hidden="true">Предпросмотр</span>
+          <div class="sample text-sample">Aa</div>
+        </div>
+        <div class="controls">
+              <div class="field">
+                <label for="text-x">Смещение X</label>
+                <output for="text-x">4px</output>
+                <input id="text-x" name="x" type="range" min="-15" max="15" step="1" value="4" data-unit="px">
+              </div>
+<div class="field">
+                <label for="text-y">Смещение Y</label>
+                <output for="text-y">4px</output>
+                <input id="text-y" name="y" type="range" min="-15" max="15" step="1" value="4" data-unit="px">
+              </div>
+<div class="field">
+                <label for="text-blur">Размытие</label>
+                <output for="text-blur">6px</output>
+                <input id="text-blur" name="blur" type="range" min="0" max="15" step="1" value="6" data-unit="px">
+              </div>
+<div class="field">
+                <label for="text-opacity">Непрозрачность</label>
+                <output for="text-opacity">80%</output>
+                <input id="text-opacity" name="opacity" type="range" min="0" max="1" step="0.01" value="0.8" data-unit="opacity">
+              </div>
+<div class="field color-field">
+                <label for="text-color">Цвет тени</label>
+                <output for="text-color">#A58BFA</output>
+                <input id="text-color" name="color" type="color" value="#a58bfa">
+              </div>
+        </div>
+        <div class="result">
+          <div class="result-heading">
+            <label for="text-css">CSS</label>
+            <button type="button" class="copy-button" aria-label="Копировать CSS: тень текста">
+              <span aria-hidden="true" class="copy-icon"></span><span class="copy-label">Копировать</span>
+            </button>
+          </div>
+          <textarea id="text-css" rows="2" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+      <section class="tool" data-generator="box" aria-labelledby="box-title">
+        <div class="tool-heading">
+          <div class="tool-icon" aria-hidden="true"><span class="shadow-icon"></span></div>
+          <div>
+            <h2 id="box-title"><code>box-shadow</code></h2>
+            <p>Тень блока</p>
+          </div>
+        </div>
+        <div class="preview box-preview" role="img" aria-label="Предпросмотр: тень блока">
+          <span class="preview-label" aria-hidden="true">Предпросмотр</span>
+          <div class="sample box-sample"></div>
+        </div>
+        <div class="controls">
+              <div class="field">
+                <label for="box-x">Смещение X</label>
+                <output for="box-x">6px</output>
+                <input id="box-x" name="x" type="range" min="-25" max="25" step="1" value="6" data-unit="px">
+              </div>
+<div class="field">
+                <label for="box-y">Смещение Y</label>
+                <output for="box-y">8px</output>
+                <input id="box-y" name="y" type="range" min="-25" max="25" step="1" value="8" data-unit="px">
+              </div>
+<div class="field">
+                <label for="box-blur">Размытие</label>
+                <output for="box-blur">16px</output>
+                <input id="box-blur" name="blur" type="range" min="0" max="25" step="1" value="16" data-unit="px">
+              </div>
+<div class="field">
+                <label for="box-spread">Растяжение</label>
+                <output for="box-spread">3px</output>
+                <input id="box-spread" name="spread" type="range" min="-20" max="20" step="1" value="3" data-unit="px">
+              </div>
+<div class="field">
+                <label for="box-opacity">Непрозрачность</label>
+                <output for="box-opacity">65%</output>
+                <input id="box-opacity" name="opacity" type="range" min="0" max="1" step="0.01" value="0.65" data-unit="opacity">
+              </div>
+<div class="field color-field">
+                <label for="box-color">Цвет тени</label>
+                <output for="box-color">#7772E8</output>
+                <input id="box-color" name="color" type="color" value="#7772e8">
+              </div>
+<label class="check-field"><input type="checkbox" name="inset"> Внутренняя тень</label>
+        </div>
+        <div class="result">
+          <div class="result-heading">
+            <label for="box-css">CSS</label>
+            <button type="button" class="copy-button" aria-label="Копировать CSS: тень блока">
+              <span aria-hidden="true" class="copy-icon"></span><span class="copy-label">Копировать</span>
+            </button>
+          </div>
+          <textarea id="box-css" rows="2" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+      <section class="tool" data-generator="triangle" aria-labelledby="triangle-title">
+        <div class="tool-heading">
+          <div class="tool-icon" aria-hidden="true"><span class="triangle-icon"></span></div>
+          <div>
+            <h2 id="triangle-title"><code>triangle</code></h2>
+            <p>Треугольник на CSS</p>
+          </div>
+        </div>
+        <div class="preview triangle-preview" role="img" aria-label="Предпросмотр: треугольник на css">
+          <span class="preview-label" aria-hidden="true">Предпросмотр</span>
+          <div class="sample triangle-sample"></div>
+        </div>
+        <div class="controls">
+              <div class="field">
+                <label for="triangle-size">Размер</label>
+                <output for="triangle-size">60px</output>
+                <input id="triangle-size" name="size" type="range" min="0" max="60" step="1" value="60" data-unit="px">
+              </div>
+<div class="field color-field">
+                <label for="triangle-color">Цвет</label>
+                <output for="triangle-color">#F5BD79</output>
+                <input id="triangle-color" name="color" type="color" value="#f5bd79">
+              </div>
+<fieldset class="directions">
+                <legend>Направление</legend>
+                <div class="direction-grid">
+                  <label class="direction">
+                    <input type="radio" name="position" value="top-left" aria-label="Верхний левый угол" checked>
+                    <span aria-hidden="true">↖</span>
+                  </label>
+                  <label class="direction">
+                    <input type="radio" name="position" value="top" aria-label="Вверх">
+                    <span aria-hidden="true">↑</span>
+                  </label>
+                  <label class="direction">
+                    <input type="radio" name="position" value="top-right" aria-label="Верхний правый угол">
+                    <span aria-hidden="true">↗</span>
+                  </label>
+                  <label class="direction">
+                    <input type="radio" name="position" value="left" aria-label="Влево">
+                    <span aria-hidden="true">←</span>
+                  </label>
+                  <label class="direction">
+                    <input type="radio" name="position" value="right" aria-label="Вправо">
+                    <span aria-hidden="true">→</span>
+                  </label>
+                  <label class="direction">
+                    <input type="radio" name="position" value="bottom-left" aria-label="Нижний левый угол">
+                    <span aria-hidden="true">↙</span>
+                  </label>
+                  <label class="direction">
+                    <input type="radio" name="position" value="bottom" aria-label="Вниз">
+                    <span aria-hidden="true">↓</span>
+                  </label>
+                  <label class="direction">
+                    <input type="radio" name="position" value="bottom-right" aria-label="Нижний правый угол">
+                    <span aria-hidden="true">↘</span>
+                  </label>
+                </div>
+              </fieldset>
+        </div>
+        <div class="result">
+          <div class="result-heading">
+            <label for="triangle-css">CSS</label>
+            <button type="button" class="copy-button" aria-label="Копировать CSS: треугольник на css">
+              <span aria-hidden="true" class="copy-icon"></span><span class="copy-label">Копировать</span>
+            </button>
+          </div>
+          <textarea id="triangle-css" rows="7" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+      <section class="tool" data-generator="gradient" aria-labelledby="gradient-title">
+        <div class="tool-heading">
+          <div class="tool-icon" aria-hidden="true"><span class="gradient-icon"></span></div>
+          <div>
+            <h2 id="gradient-title"><code>linear-gradient</code></h2>
+            <p>Линейный градиент</p>
+          </div>
+        </div>
+        <div class="preview gradient-preview" role="img" aria-label="Предпросмотр: линейный градиент">
+          <span class="preview-label" aria-hidden="true">Предпросмотр</span>
+          <div class="sample gradient-sample"></div>
+        </div>
+        <div class="controls">
+              <div class="field color-field">
+                <label for="gradient-start">Первый цвет</label>
+                <output for="gradient-start">#8D7BF2</output>
+                <input id="gradient-start" name="start" type="color" value="#8d7bf2">
+              </div>
+<div class="field color-field">
+                <label for="gradient-end">Второй цвет</label>
+                <output for="gradient-end">#71DFBA</output>
+                <input id="gradient-end" name="end" type="color" value="#71dfba">
+              </div>
+<div class="field">
+                <label for="gradient-first">Позиция первого цвета</label>
+                <output for="gradient-first">8%</output>
+                <input id="gradient-first" name="first" type="range" min="0" max="100" step="1" value="8" data-unit="%">
+              </div>
+<div class="field">
+                <label for="gradient-second">Позиция второго цвета</label>
+                <output for="gradient-second">92%</output>
+                <input id="gradient-second" name="second" type="range" min="0" max="100" step="1" value="92" data-unit="%">
+              </div>
+<div class="field">
+                <label for="gradient-angle">Угол</label>
+                <output for="gradient-angle">105°</output>
+                <input id="gradient-angle" name="angle" type="range" min="0" max="360" step="1" value="105" data-unit="°">
+              </div>
+        </div>
+        <div class="result">
+          <div class="result-heading">
+            <label for="gradient-css">CSS</label>
+            <button type="button" class="copy-button" aria-label="Копировать CSS: линейный градиент">
+              <span aria-hidden="true" class="copy-icon"></span><span class="copy-label">Копировать</span>
+            </button>
+          </div>
+          <textarea id="gradient-css" rows="3" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+    </div>
+    <div class="copy-status" role="status"></div>
+  </main>
 </body>
 </html>

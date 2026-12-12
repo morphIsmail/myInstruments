@@ -1,229 +1,145 @@
-// Border-radius generator
-function borderRadius(top_left, top_right, bottom_left, bottom_right) {
-  /*Функция для создания тени*/
-  document.querySelector('.border-radius-generator .result_box').style.borderTopLeftRadius = top_left + 'px'
-  document.querySelector('.border-radius-generator .result_box').style.borderTopRightRadius = top_right + 'px'
-  document.querySelector('.border-radius-generator .result_box').style.borderBottomLeftRadius = bottom_left + 'px'
-  document.querySelector('.border-radius-generator .result_box').style.borderBottomRightRadius = bottom_right + 'px'
+const root = document.documentElement;
+const themeButton = document.querySelector('.theme-button');
+const themeLabel = themeButton.querySelector('.theme-label');
 
-  document.querySelector('#result_border_css').value = 'border-top-left-radius: ' + top_left + 'px;' +
-    '\nborder-top-right-radius: ' + top_right + 'px;' +
-    '\nborder-bottom-left-radius: ' + bottom_left + 'px;' +
-    '\nborder-bottom-right-radius: ' + bottom_right + 'px;'
-}
-borderRadius(75, 75, 0, 75)
-
-for (let item of document.querySelectorAll('.border-radius-generator input')) {
-  item.addEventListener('input', function (e) {
-    /*Событие при изменении значений*/
-    /*Новые значения переменных*/
-    let top_left = document.querySelector('.border-radius-generator #top_left').value; //Смещение по x
-    let top_right = document.querySelector('.border-radius-generator #top_right').value; //Смещение по y
-    let bottom_left = document.querySelector('.border-radius-generator #bottom_left').value; //Размытие
-    let bottom_right = document.querySelector('.border-radius-generator #bottom_right').value; //Растяжение
-
-    borderRadius(top_left, top_right, bottom_left, bottom_right);
-  })
+function updateThemeButton() {
+  themeLabel.textContent = root.dataset.theme === 'light' ? 'Тёмная тема' : 'Светлая тема';
 }
 
-// Text-shadow generator
-function tsxtShadow({
-  offset_x,
-  offset_y,
-  blur,
-  color,
-  rgba
-}) {
-  /*Функция для создания тени*/
-  let cssStyles = offset_x + 'px ' + offset_y + 'px ' + blur + 'px ' + rgba
-  document.querySelector('.example').style.textShadow = cssStyles
-  document.querySelector('.text-shadow-generator #result_text_shadow').value = 'text-shadow: ' + offset_x + 'px ' + offset_y + 'px ' + blur + 'px ' + color + '; /* Цвет в HEX*/\ntext-shadow: ' + cssStyles + '; /* Цвет в RGBA*/'
-}
-
-tsxtShadow({
-  /*Вызов функции со значениями по умолчанию*/
-  offset_x: 4,
-  offset_y: -1,
-  blur: 0,
-  opacity: 1,
-  color: '#ff0000',
-  rgba: 'rgba(255, 0, 0, 1)'
-});
-
-for (let item of document.querySelectorAll('.text-shadow-generator input')) {
-  item.addEventListener('input', function (e) {
-    let offset_x = document.querySelector('.text-shadow-generator #offset_x').value; //Смещение по x
-    let offset_y = document.querySelector('.text-shadow-generator #offset_y').value; //Смещение по y
-    let blur = document.querySelector('.text-shadow-generator #blur').value; //Размытие
-    let opacity = document.querySelector('.text-shadow-generator #opacity').value; //Прозрачность
-    let color = document.querySelector('.text-shadow-generator input[type="color"]').value + ''; //Цвет
-    let red16 = color[1] + '' + color[2]; //Доля красного цвета в 16 системе
-    let green16 = color[3] + '' + color[4]; //Доля зеленого цвета в 16 системе
-    let blue16 = color[5] + '' + color[6]; //Доля синего цвета в 16 системе
-    let red10 = parseInt(red16, 16); //Доля красного цвета в 10 системе
-    let green10 = parseInt(green16, 16); //Доля зеленого цвета в 10 системе
-    let blue10 = parseInt(blue16, 16); //Доля синего цвета в 10 системе
-    let rgba = 'rgba(' + red10 + ', ' + green10 + ', ' + blue10 + ', ' + opacity + ')';
-
-    tsxtShadow({
-      /*Вызвать функцию с новыми параметрами*/
-      offset_x: offset_x,
-      offset_y: offset_y,
-      blur: blur,
-      opacity: opacity,
-      color: color,
-      rgba: rgba
-    });
-  })
-}
-
-// Box-shadow generator
-function boxShadow({
-  inset,
-  offset_x,
-  offset_y,
-  blur,
-  size,
-  rgba
-}) {
-  /*Функция для создания тени*/
-  let cssStyles = inset + offset_x + 'px ' + offset_y + 'px ' + blur + 'px ' + size + 'px ' + rgba;
-  document.querySelector('.box-shadow-generator .result_box').style.boxShadow = cssStyles
-  document.querySelector('.box-shadow-generator #resultRgba').value = 'box-shadow: ' + cssStyles + ';'
-}
-boxShadow({
-  /*Вызов функции со значениями по умолчанию*/
-  inset: '',
-  offset_x: 0,
-  offset_y: 0,
-  blur: 8,
-  size: 6,
-  rgba: 'rgba(0, 0, 0, 0.5)'
-});
-
-for (let item of document.querySelectorAll('.box-shadow-generator input')) {
-  item.addEventListener('input', function (e) {
-    /*Событие при изменении значений*/
-    /*Новые значения переменных*/
-    let offset_x = document.querySelector('.box-shadow-generator #offset_x').value; //Смещение по x
-    let offset_y = document.querySelector('.box-shadow-generator #offset_y').value; //Смещение по y
-    let blur = document.querySelector('.box-shadow-generator #blur').value; //Размытие
-    let size = document.querySelector('.box-shadow-generator #size').value; //Растяжение
-    let opacity = document.querySelector('.box-shadow-generator #opacity').value; //Прозрачность
-    let color = document.querySelector('.box-shadow-generator input[type="color"]').value + ''; //Цвет
-    let red16 = color[1] + '' + color[2]; //Доля красного цвета в 16 системе
-    let green16 = color[3] + '' + color[4]; //Доля зеленого цвета в 16 системе
-    let blue16 = color[5] + '' + color[6]; //Доля синего цвета в 16 системе
-    let red10 = parseInt(red16, 16); //Доля красного цвета в 10 системе
-    let green10 = parseInt(green16, 16); //Доля зеленого цвета в 10 системе
-    let blue10 = parseInt(blue16, 16); //Доля синего цвета в 10 системе
-    let rgba = 'rgba(' + red10 + ', ' + green10 + ', ' + blue10 + ', ' + opacity + ')';
-
-    let inset = '';
-    if (document.querySelector('.box-shadow-generator #inset').checked) {
-      inset = 'inset '
-    } else {
-      inset = ''
-    }
-    boxShadow({
-      /*Вызвать функцию с новыми параметрами*/
-      inset: inset,
-      offset_x: offset_x,
-      offset_y: offset_y,
-      blur: blur,
-      size: size,
-      rgba: rgba
-    });
-  })
-}
-
-// Triangle generator
-function triangleGenerator(position, color, width) {
-  let general = `width: 0;
-    height: 0;
-    border-style: solid;`
-  let result
-  switch(position) {
-    case 'top_left':
-      result = `${general}
-    border-width: ${width}px ${width}px 0 0;
-    border-color: ${color} transparent transparent transparent;`
-      break
-    case 'top':
-      result = `${general}
-    border-width: 0 ${width/2}px ${width}px ${width/2}px;
-    border-color: transparent transparent ${color} transparent;`
-      break
-    case 'top_right':
-      result = `${general}
-    border-width: 0 ${width}px ${width}px 0;
-    border-color: transparent ${color} transparent transparent;`
-      break
-    case 'left':
-      result = `${general}
-    border-width: ${width/2}px ${width}px ${width/2}px 0;
-    border-color: transparent ${color} transparent transparent;`
-      break
-    case 'right':
-      result = `${general}
-    border-width: ${width/2}px 0 ${width/2}px ${width}px;
-    border-color: transparent transparent transparent ${color};`
-      break
-    case 'bottom_left':
-      result = `${general}
-    border-width: ${width}px 0 0 ${width}px;
-    border-color: transparent transparent transparent ${color};`
-      break
-    case 'bottom':
-      result = `${general}
-    border-width: ${width}px ${width/2}px 0 ${width/2}px;
-    border-color: ${color} transparent transparent transparent;`
-      break
-    case 'bottom_right':
-      result = `${general}
-    border-width: 0 0 ${width}px ${width}px;
-    border-color: transparent transparent ${color} transparent;`
-      break
+updateThemeButton();
+themeButton.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  updateThemeButton();
+  try {
+    localStorage.setItem('css-generators-theme', theme);
+  } catch {
+    // The theme still works when storage is disabled.
   }
-  let textarea = `.triangle {
-    ${result}
-  }`
-  document.querySelector('.triangle-generator #result_triangle').value = textarea
-  document.querySelector('.triangle').style = result
-}
-triangleGenerator('top_left', '#ff7700', '50')
+});
 
-for(let item of document.querySelectorAll('.triangle-generator input')) {
-  item.addEventListener('input', function(e) {
-    let position = document.querySelector('input[name="triangle"]:checked').value
-    let color = document.querySelector('.triangle-generator input[type="color"]').value
-    let width = document.querySelector('.triangle-generator input[type="range"]').value
-    triangleGenerator(position, color, width)
-  })
+function shadowColor(hex, opacity) {
+  if (Number(opacity) === 1) return hex;
+  const channels = hex.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+  return `rgba(${channels.join(', ')}, ${opacity})`;
 }
 
-// Gradient Generator
-function gradientGenerator(offset_color_1, offset_color_2, direction, color_1, color_2) {
-  /*Функция для создания градиента*/
+function triangleStyles(position, size, color) {
+  const full = `${size}px`;
+  const half = `${size / 2}px`;
+  const directions = {
+    'top-left': [`${full} ${full} 0 0`, 0],
+    top: [`0 ${half} ${full} ${half}`, 2],
+    'top-right': [`0 ${full} ${full} 0`, 1],
+    left: [`${half} ${full} ${half} 0`, 1],
+    right: [`${half} 0 ${half} ${full}`, 3],
+    'bottom-left': [`${full} 0 0 ${full}`, 3],
+    bottom: [`${full} ${half} 0 ${half}`, 0],
+    'bottom-right': [`0 0 ${full} ${full}`, 2],
+  };
+  const [widths, filledSide] = directions[position];
+  const colors = ['transparent', 'transparent', 'transparent', 'transparent'];
+  colors[filledSide] = color;
 
-  let result = `background: ${color_1};
-background: linear-gradient(${direction}deg, ${color_1} ${offset_color_1}%, ${color_2} ${offset_color_2}%);`;
-
-  document.querySelector('#result_gradient').value = result
-  document.querySelector('.example_gradient').style = result
+  return [
+    'width: 0;',
+    'height: 0;',
+    'border-style: solid;',
+    `border-width: ${widths};`,
+    `border-color: ${colors.join(' ')};`,
+  ].join('\n');
 }
-gradientGenerator(25, 75, 90, '#000000', '#ff7700')
 
-for (let item of document.querySelectorAll('.gradient-generator input')) {
-  item.addEventListener('input', function (e) {
-    /*Событие при изменении значений*/
-    /*Новые значения переменных*/
-    let offset_color_1 = document.querySelector('.gradient-generator #offset_color_1').value; //Смещение 1-го цвета
-    let offset_color_2 = document.querySelector('.gradient-generator #offset_color_2').value; //Смещение 2-го цвета
-    let direction = document.querySelector('.gradient-generator #direction').value; //Направление
-    let color_1 = document.querySelector(".gradient-generator #color_1").value; //Цвет 1
-    let color_2 = document.querySelector(".gradient-generator #color_2").value; //Цвет 2
+const generators = {
+  radius(fields) {
+    const corners = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+    const values = corners.map(corner => `${fields[corner].value}px`);
+    return `border-radius: ${values.join(' ')};`;
+  },
+  text(fields) {
+    const color = shadowColor(fields.color.value, fields.opacity.value);
+    return `text-shadow: ${fields.x.value}px ${fields.y.value}px ${fields.blur.value}px ${color};`;
+  },
+  box(fields) {
+    const inset = fields.inset.checked ? 'inset ' : '';
+    const color = shadowColor(fields.color.value, fields.opacity.value);
+    return `box-shadow: ${inset}${fields.x.value}px ${fields.y.value}px ${fields.blur.value}px ${fields.spread.value}px ${color};`;
+  },
+  triangle(fields, card) {
+    const position = card.querySelector('input[name="position"]:checked').value;
+    return triangleStyles(position, fields.size.value, fields.color.value);
+  },
+  gradient(fields) {
+    const first = `${fields.start.value} ${fields.first.value}%`;
+    const second = `${fields.end.value} ${fields.second.value}%`;
+    return `background: ${fields.start.value};\nbackground: linear-gradient(${fields.angle.value}deg, ${first}, ${second});`;
+  },
+};
 
-    gradientGenerator(offset_color_1, offset_color_2, direction, color_1, color_2)
-  })
+function updateField(input) {
+  const output = input.closest('.field')?.querySelector('output');
+  if (!output) return;
+
+  if (input.type === 'color') {
+    output.value = input.value.toUpperCase();
+  } else if (input.dataset.unit === 'opacity') {
+    output.value = `${Math.round(Number(input.value) * 100)}%`;
+  } else {
+    output.value = `${input.value}${input.dataset.unit}`;
+  }
 }
+
+async function copyCss(result) {
+  try {
+    await navigator.clipboard.writeText(result.value);
+    return true;
+  } catch {
+    result.focus();
+    result.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    }
+  }
+}
+
+const copyStatus = document.querySelector('.copy-status');
+document.querySelectorAll('[data-generator]').forEach(card => {
+  const name = card.dataset.generator;
+  const inputs = [...card.querySelectorAll('input')];
+  const fields = Object.fromEntries(inputs.map(input => [input.name, input]));
+  const sample = card.querySelector('.sample');
+  const result = card.querySelector('textarea');
+  const copyButton = card.querySelector('.copy-button');
+  const copyLabel = copyButton.querySelector('.copy-label');
+  let resetLabel;
+
+  function render() {
+    const css = generators[name](fields, card);
+    sample.style.cssText = css;
+    result.value = name === 'triangle' ? `.triangle {\n  ${css.replaceAll('\n', '\n  ')}\n}` : css;
+  }
+
+  inputs.forEach(updateField);
+  render();
+  card.addEventListener('input', event => {
+    if (!inputs.includes(event.target)) return;
+    updateField(event.target);
+    render();
+    clearTimeout(resetLabel);
+    copyLabel.textContent = 'Копировать';
+  });
+
+  copyButton.addEventListener('click', async () => {
+    const copied = await copyCss(result);
+    if (copied && document.activeElement === result) copyButton.focus();
+    clearTimeout(resetLabel);
+    copyLabel.textContent = copied ? 'Скопировано' : 'Копировать';
+    copyStatus.textContent = copied ? 'CSS скопирован' : 'CSS выделен для ручного копирования';
+    resetLabel = setTimeout(() => {
+      copyLabel.textContent = 'Копировать';
+      copyStatus.textContent = '';
+    }, 1800);
+  });
+});
